@@ -10,6 +10,7 @@ Toimeksiantosopimus on kevyt, yhden asiakirjan sopimus yksittäiseen asiantuntij
 
 - Sopimukseen liitetään AVOT Asiantuntijapalvelusopimus sellaisenaan. Sen tekstiä ei muokata.
 - Täytä kohdat 1–3. Kohdassa 5 on yleisimmin sovittavat arvot oletuksineen. Kirjoita uusi arvo vain, jos poikkeat oletuksesta.
+- Kirjaa kohdan 7 Liitteet-taulukkoon kaikki sopimukseen kuuluvat liitteet. Asiantuntijapalvelusopimus on siinä valmiina. Poista tyhjät rivit tai merkitse niihin viiva.
 - Jos osapuolet tekevät useita toimeksiantoja, käytä tämän sijasta AVOT Sopimuskorttia ja sen Toimeksiantokorttia.
 
 Sopimukseen viitataan nimellä **AVOT Toimeksiantosopimus, versio 1.0 (3.12.2026)**. Tämä käyttöohje ei ole sopimuksen osa.
@@ -101,6 +102,18 @@ Muut poikkeamat Asiantuntijapalvelusopimuksesta kirjataan alle. Jos poikkeamia e
 ## 7 Allekirjoitukset
 
 Sopimus on allekirjoitettu sähköisesti tai kahtena samasanaisena kappaleena, yksi kummallekin osapuolelle.
+
+### Liitteet
+
+Sopimukseen kuuluvat seuraavat liitteet.
+
+| Liite | Asiakirja ja versio |
+| --- | --- |
+| 1 | AVOT Asiantuntijapalvelusopimus, versio 1.0 |
+| 2 | |
+| 3 | |
+
+### Allekirjoitukset
 
 | | Tilaaja | Toimittaja |
 | --- | --- | --- |

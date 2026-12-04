@@ -13,8 +13,10 @@ The Contract Card is the only document that the parties fill in and sign. The AV
 3. Fill in section 4 only if the General Delivery Terms have been chosen in section 2, and section 5 only if the Expert Services Agreement has been chosen.
 4. Fill in section 6 if the supplier processes personal data on the customer's behalf and the Data Processing Terms have been chosen in section 2. The description of processing is then mandatory.
 5. Enter other deviations from the terms in section 7, identifying the clause.
-6. Fill in a separate Assignment Card for each expert work assignment.
-7. Delete sections and rows left empty, or mark them with a dash.
+6. If an expert work assignment is agreed at the same time, fill in section 8. The parties approve it by signing the card.
+7. Enter every annex that is part of the contract in the Annexes table in section 9, including the terms chosen in section 2.
+8. The Assignment Card at the end of the card is a separate form for later assignments. Delete it from the Contract Card before signing, and use it as a document of its own when the parties agree on a new assignment.
+9. Delete sections and rows left empty, or mark them with a dash.
 
 The card is part of the AVOT contract templates. AVOT comes from the Finnish words for open information technology contract templates. This English version corresponds to the Finnish AVOT Sopimuskortti 1.0. These usage notes are not part of the contract.
 
@@ -69,7 +71,6 @@ The card is part of the AVOT contract templates. AVOT comes from the Finnish wor
 | Start date of the contract |  |
 | Term (until further notice, or a fixed term with its end date) |  |
 | Processing of personal data on the customer's behalf (yes / no; if yes, choose the Data Processing Terms in section 2 and fill in section 6) |  |
-| Other annexes |  |
 
 ## 4 Values for the General Delivery Terms
 
@@ -194,9 +195,39 @@ All other deviations from the chosen terms are entered here. If there are no dev
 |  |  |
 |  |  |
 
-## 8 Signatures
+## 8 Assignment
 
-By signing this Contract Card, the parties accept the terms chosen in section 2 with the values and deviations agreed in this card. The Contract Card has been signed electronically or in two identical copies, one for each party.
+Fill in if the AVOT Expert Services Agreement has been chosen in section 2 and an assignment is agreed at the same time as the Contract Card is signed. This section is the Assignment Card referred to in the Expert Services Agreement for that assignment, and the parties approve it by signing the Contract Card. A separate Assignment Card is filled in for each later assignment.
+
+| Item | Content |
+| --- | --- |
+| Description of the task and objectives |  |
+| Defined result, if one has been agreed |  |
+| Expert(s) and role |  |
+| Start date and estimated duration |  |
+| Estimated amount of work |  |
+| Hourly rate or fixed price (excluding VAT) |  |
+| Place of work |  |
+| Rights in the results in this assignment (A or B), if different from the choice in section 5 |  |
+| Other deviations for this assignment only (identify the clause) |  |
+| Contact persons |  |
+
+## 9 Signatures
+
+By signing this Contract Card, the parties accept the terms chosen in section 2 with the values and deviations agreed in this card, and the assignment entered in section 8, if one has been entered. The Contract Card has been signed electronically or in two identical copies, one for each party.
+
+### Annexes
+
+The following annexes are part of the contract. The terms chosen in section 2 are entered as annexes with their versions.
+
+| Annex | Document and version |
+| --- | --- |
+| 1 |  |
+| 2 |  |
+| 3 |  |
+| 4 |  |
+
+### Signatures
 
 |  | Customer | Supplier |
 | --- | --- | --- |
@@ -206,7 +237,7 @@ By signing this Contract Card, the parties accept the terms chosen in section 2 
 
 ## Assignment Card
 
-A separate card is filled in for each expert work assignment. The Contract Card and the AVOT Expert Services Agreement apply to the assignment.
+A separate card is filled in for each later expert work assignment. The Contract Card and the AVOT Expert Services Agreement apply to the assignment. The parties approve the assignment by signing this card.
 
 | Item | Content |
 | --- | --- |
@@ -223,7 +254,10 @@ A separate card is filled in for each expert work assignment. The Contract Card 
 | Other deviations for this assignment (identify the clause) |  |
 | Contact persons |  |
 
+### Signatures
+
 |  | Customer | Supplier |
 | --- | --- | --- |
-| Approved (date) |  |  |
-| Approver's name and position |  |  |
+| Place and date |  |  |
+| Signature |  |  |
+| Name and position |  |  |

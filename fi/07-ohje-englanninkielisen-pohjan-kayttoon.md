@@ -19,7 +19,7 @@ Kohtanumerot ja viitteet (Y1–Y34, A1–A29, H1–H6) ovat samat molemmissa kie
 | AVOT Contract Card | AVOT Sopimuskortti | Täytetään ja allekirjoitetaan |
 | AVOT General Delivery Terms | AVOT Yleiset toimitusehdot | Liitetään sellaisenaan, ei muokata |
 | AVOT Expert Services Agreement | AVOT Asiantuntijapalvelusopimus | Liitetään sellaisenaan, ei muokata |
-| Assignment Card | Toimeksiantokortti | Täytetään jokaisesta asiantuntijatyön toimeksiannosta |
+| Assignment Card | Toimeksiantokortti | Täytetään ja allekirjoitetaan jokaisesta myöhemmästä asiantuntijatyön toimeksiannosta. Toimeksianto kirjataan Contract Cardin osaan 8. |
 | AVOT Data Processing Terms | AVOT Henkilötietojen käsittelyn ehdot | Valitaan kortissa tarvittaessa ja liitetään sellaisenaan |
 | AVOT Assignment Agreement | AVOT Toimeksiantosopimus | Täytetään ja allekirjoitetaan Contract Cardin sijasta yksittäisessä toimeksiannossa |
 
@@ -31,7 +31,10 @@ Kohtanumerot ja viitteet (Y1–Y34, A1–A29, H1–H6) ovat samat molemmissa kie
 4. **Sections 4 ja 5, Values:** jokaisella rivillä on oletus sarakkeessa "Default". Kirjoita sarakkeeseen "Agreed value" vain, jos poikkeat oletuksesta.
 5. **Section 6, Processing of personal data:** täytä, jos toimittaja käsittelee henkilötietoja tilaajan lukuun ja valitsit Data Processing Terms -ehdot. Käsittelyn kuvaus (Description of processing) on silloin pakollinen.
 6. **Section 7, Deviations:** kirjaa muut muutokset ehtoihin ja yksilöi kohta. Jos muutoksia ei ole, kirjoita "No deviations".
-7. **Section 8, Signatures:** allekirjoittakaa. Asiantuntijatyössä täyttäkää lisäksi Assignment Card.
+7. **Section 8, Assignment:** kirjaa asiantuntijatyön toimeksianto. Jos sitä ei ole, merkitse viiva.
+8. **Section 9, Signatures:** kirjaa taulukkoon Annexes sopimuksen liitteet, myös valitut ehdot, ja allekirjoittakaa.
+
+Kortin lopussa oleva Assignment Card on erillinen lomake myöhempiä toimeksiantoja varten. Poista se kortista ennen allekirjoittamista.
 
 Poista kortista ja ehdoista osio "Usage notes" ennen allekirjoittamista.
 

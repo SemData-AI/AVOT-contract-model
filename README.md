@@ -3,6 +3,25 @@
 *[In English below](#avot--open-it-contract-templates)*
 
 AVOT on maksuton, vapaasti käytettävä ja muokattava sopimuspohja IT-toimituksiin ja asiantuntijatyöhön Suomen lain mukaan. Se on tehty erityisesti pk-yrityksille ja freelancereille, jotka haluavat sopia IT-toimeksiannoista selkeästi ilman lisenssimaksuja.
+***
+## Taustaa
+Törmäsin erilaisissa sopimusneuvotteluissa useaan kertaan tekoälyllä rääpäistyihin sopimuksiin. Sopimukset oli huonoja, ne eivät huomioineet oikeita asioita ja ne olivat erittäin epätasapainoisia. Ennenkaikkea ne olivat epäreiluja ja puolueellisia. Tekijät eivät olleet vaivautuneet lukemaan sopimusta kunnolla ja ajan säästämiseksi sälyttivät vastuun tekoälylle.
+
+Tämä toimintamalli aiheuttaa sen, että sopimusta luetaan ja hierotaan tunteja useissa palavereissa - sekä aiheuttaa aivan turhaa säätämistä vaiheessa, jossa ei pitäisi olla mitään vääntämistä vaan tavoite on saada reilu sopimus ja nimet paperiin, jotta päästään tekemään tuottavaa työtä. 
+
+Tässä(kään) kohdassa ei tekoäly kenties säästää kolmannen osapuolen kustannuksia, mutta siirtää vastuun sopimuksesta neuvotteleville ja lisää heidän työkuormaansa.
+
+Ongelmana lienee sekä luontaisessa suomalaisessa piheydessä maksaa kunnollisesta sopimuksesta taholle joka myy tai kirjoittaa sopimuksia ja se että tekoäly kirjoittaa sellaisen sopimuksen jota sinä pyydät. 
+
+Sitä silmällä pitäen loin (tekoälyllä iteroimalla) ilmaisen sopimuspohjan, jonka voit täyttää tekoälyavusteisesti. Ei tietenkään ole pakko käyttää tekoälyä, mutta jos sen kanssa se halutaan muotoilla olisi siihen ainakin kohtuullinen skill.
+
+Sopimuspohjat saa ladata ilmaiseksi ja sisältää yleisimmät ohjeet. Se ei kuitenkaan vastaa ammattilaisen tekemää sopimuspohjaa, eikä sitä ole tarkistettu ammattilaisen toimesta.
+
+Pohjan julkaisun tavoitteena ei ole viedä sopimusjuristien leipää, vaan tarjota kunnollinen sopimusmalli sellaiselle, joka ei muutenkaan ole sopimusjuristin asiakas ja jolla ei todellakaan ole varaa sellaiselle.
+
+Semdata Oy - Antti Winter
+
+***
 
 ## Tarkoitus
 
@@ -32,9 +51,8 @@ Muut tiedostot:
 | --- | --- |
 | `.claude/skills/avot-contract/SKILL.md` | Tekoälyn ohjeet sopimuksen täyttämiseen ja muuttamiseen |
 | `.claude/skills/avot-contract/fill-model.yaml` | Täyttömalli: jokainen täytettävä kenttä, sen oletus ja käyttäjältä kysyttävä kysymys |
-| `scripts/avot.py` | Apuskripti: Word-tiedostojen muodostus, käyttöohjeen poisto, tarkistus |
-| `scripts/reference.docx` | Word-tyylipohja, jota skripti käyttää (taulukoiden reunaviivat) |
-| `contracts/` | Täytetyt sopimukset. Kansio on `.gitignore`ssa, jotta omat sopimuksesi eivät päädy julkiseen repoon. |
+| `scripts/avot.py` | Apuskripti: Word- ja PDF-tiedostojen muodostus, käyttöohjeen poisto, tarkistus. Ei kirjoita sopimuksia pohjakansioihin eikä korvaa olemassa olevaa tiedostoa ilman `--force`-valitsinta. |
+| `contracts/` | Täytettyjen sopimusten oletuskansio. Kansio on `.gitignore`ssa, jotta omat sopimuksesi eivät päädy julkiseen repoon. Voit valita tallennuspaikaksi myös minkä tahansa muun kansion. |
 
 ## Käyttö
 
@@ -48,10 +66,10 @@ Muut tiedostot:
 2. Käynnistä Claude Code repon juuressa. Skill `avot-contract` latautuu automaattisesti kansiosta `.claude/skills/`.
 3. Pyydä esimerkiksi: *"Tee uusi AVOT-sopimus"* tai kutsu skilliä suoraan komennolla `/avot-contract`.
 4. Tekoäly kysyy täyttömallin mukaiset tiedot vaiheittain: kieli ja sopimustyyppi, osapuolet, kohde ja hinta, oletuksista poikkeavat arvot, henkilötietojen käsittelyn kuvaus ja muut poikkeamat. Se näyttää yhteenvedon ennen kuin kirjoittaa mitään.
-5. Valmis paketti syntyy kansioon `contracts/<päivä>-<tilaaja>/`: täytetty kortti, valitut ehdot ilman käyttöohjetta, `answers.yaml` ja Word-versiot.
+5. Tekoäly kysyy, minne sopimus tallennetaan: oletuskansioon `contracts/` tai itse valitsemaasi kansioon. Valmis paketti syntyy sinne omaan alikansioonsa, joka nimetään osapuolten ja päivän mukaan (`<tilaaja>-<toimittaja>-<päivä>/`), jotta kaikki sopimukset pysyvät yhdessä paikassa ja löytyvät helposti: täytetty kortti, valitut ehdot ilman käyttöohjetta, `answers.yaml` sekä Word- ja PDF-versiot. Pohjakansioiden `fi/` ja `en/` tiedostoja ei muuteta eikä olemassa olevia tiedostoja korvata kysymättä.
 6. Muutokset tehdään samalla tavalla: *"Muuta sopimuksen X maksuajaksi 21 päivää"*. Tekoäly ei muuta ehtojen tekstiä, vaan kirjaa muutokset korttiin.
 
-Word-tiedostojen muodostamiseen tarvitaan [pandoc](https://pandoc.org/installing.html) ja Python 3.
+Tiedostojen muodostamiseen tarvitaan vain Python 3. Word-tiedostot syntyvät ilman muita ohjelmia; pandocia, Wordia tai LibreOfficea ei tarvita. PDF-tiedostoihin tarvitaan yksi pieni Python-kirjasto, [ReportLab](https://pypi.org/project/reportlab/) (`python -m pip install --user reportlab`). Jos se puuttuu, tekoäly kertoo, mikä se on, ja kysyy luvan sen asentamiseen. Skill ja skripti toimivat Windowsissa, macOS:ssä ja Linuxissa. macOS:ssä ja Linuxissa komento on yleensä `python3`.
 
 ### Tapa 2: käsin
 
@@ -119,10 +137,10 @@ Every document is provided as Markdown (`.md`) and Word (`.docx`). The Finnish v
 2. Start Claude Code in the repository root. The `avot-contract` skill loads from `.claude/skills/`.
 3. Ask, for example, *"Make a new AVOT contract"*, or call the skill with `/avot-contract`.
 4. The AI asks for the values in stages, following `fill-model.yaml`: language and contract type, parties, subject and price, values that differ from the defaults, the description of personal data processing, and other deviations. It shows a summary before writing anything.
-5. The finished package is written to `contracts/<date>-<customer>/`: the filled card, the chosen terms without usage notes, `answers.yaml` and Word versions.
+5. The AI asks where to save the contract: the default `contracts/` folder or a folder of your choice. The finished package is written there, in a subfolder of its own named after the parties and the date (`<customer>-<supplier>-<date>/`), so that all contracts stay in one place and are easy to find: the filled card, the chosen terms without usage notes, `answers.yaml`, and Word and PDF versions. The template files in `fi/` and `en/` are never changed, and existing files are not replaced without asking.
 6. Changes work the same way. The AI never edits the text of the terms; changes go into the card.
 
-Word output needs [pandoc](https://pandoc.org/installing.html) and Python 3. The `contracts/` folder is git-ignored so that your own contracts do not end up in a public repository.
+The output needs only Python 3. Word files are written without any other program: no pandoc, Word or LibreOffice. PDF files need one small Python package, [ReportLab](https://pypi.org/project/reportlab/) (`python -m pip install --user reportlab`). If it is missing, the AI explains what it is and asks for permission to install it. The skill and the script work on Windows, macOS and Linux. On macOS and Linux the command is usually `python3`. The `contracts/` folder is git-ignored so that your own contracts do not end up in a public repository.
 
 ### By hand
 

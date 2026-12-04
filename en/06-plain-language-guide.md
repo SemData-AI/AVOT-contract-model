@@ -16,7 +16,7 @@ The template has five documents in each language. The clause numbers and the ref
 | AVOT Data Processing Terms | AVOT Henkilötietojen käsittelyn ehdot | Terms for the supplier processing personal data on the customer's behalf | Choose in the card when needed and attach as it is |
 | AVOT Assignment Agreement | AVOT Toimeksiantosopimus | A short one-document agreement for a single expert work assignment | Fill in and sign instead of the Contract Card |
 
-At the end of the Contract Card there is an Assignment Card (Toimeksiantokortti). It is filled in separately for each expert work assignment.
+An expert work assignment is entered in section 8 of the Contract Card and is approved by signing the card. At the end of the Contract Card there is also a separate Assignment Card (Toimeksiantokortti). It is filled in and signed separately for each later assignment.
 
 ## How to make a contract
 
@@ -25,7 +25,8 @@ At the end of the Contract Card there is an Assignment Card (Toimeksiantokortti)
 3. Enter the parties, the subject, the price and the schedule in sections 1 and 3.
 4. Go through the table of values. Every row has a ready default. Write a new value only if you want to deviate from the default.
 5. If you want to change something else, enter it in the Deviations section. The text of the terms themselves is not changed.
-6. Sign the card. For expert work, also fill in an Assignment Card.
+6. For expert work, enter the assignment in section 8 of the card.
+7. Enter the annexes of the contract, including the chosen terms, in section 9 and sign the card. The signatures are at the end of the card, below everything that has been agreed.
 
 Because the terms are always the same, they do not need to be read again every time. The other party reads only the card: what has been chosen and what has been deviated from.
 

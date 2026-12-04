@@ -14,7 +14,7 @@ AVOT on maksuton ja vapaasti käytettävä sopimuspohja IT-toimituksiin ja asian
 | AVOT Henkilötietojen käsittelyn ehdot | Ehdot tilanteeseen, jossa toimittaja käsittelee henkilötietoja tilaajan lukuun | Valitaan kortissa tarvittaessa ja liitetään sellaisenaan |
 | AVOT Toimeksiantosopimus | Kevyt yhden asiakirjan sopimus yksittäiseen asiantuntijatyön toimeksiantoon | Täytetään ja allekirjoitetaan Sopimuskortin sijasta |
 
-Sopimuskortin lopussa on lisäksi Toimeksiantokortti. Se täytetään jokaisesta asiantuntijatyön toimeksiannosta erikseen.
+Asiantuntijatyön toimeksianto kirjataan Sopimuskortin osaan 8, ja se hyväksytään kortin allekirjoituksella. Kortin lopussa on lisäksi erillinen Toimeksiantokortti. Se täytetään ja allekirjoitetaan jokaisesta myöhemmästä toimeksiannosta erikseen.
 
 ## Näin teet sopimuksen
 
@@ -22,7 +22,8 @@ Sopimuskortin lopussa on lisäksi Toimeksiantokortti. Se täytetään jokaisesta
 2. Kirjaa osapuolet, kohde, hinta ja aikataulu osiin 1 ja 3.
 3. Käy läpi arvotaulukko. Jokaisella rivillä on valmis oletus. Kirjoita uusi arvo vain, jos haluat poiketa oletuksesta.
 4. Jos haluat muuttaa jotain muuta, kirjaa se Poikkeamat-kohtaan. Itse ehtojen tekstiä ei muuteta.
-5. Allekirjoittakaa kortti. Asiantuntijatyössä täyttäkää lisäksi Toimeksiantokortti.
+5. Asiantuntijatyössä kirjatkaa toimeksianto kortin osaan 8.
+6. Kirjatkaa osaan 9 sopimuksen liitteet, myös valitut ehdot, ja allekirjoittakaa kortti. Allekirjoitukset ovat kortin lopussa kaiken sovitun alla.
 
 Kun ehdot ovat aina samat, niitä ei tarvitse lukea joka kerta uudelleen. Vastapuoli lukee vain kortin: mitä on valittu ja mistä on poikettu.
 

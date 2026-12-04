@@ -1,0 +1,3 @@
+contracts/
+.venv/
+__pycache__/

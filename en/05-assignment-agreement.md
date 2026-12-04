@@ -10,6 +10,7 @@ The Assignment Agreement is a light, one-document contract for a single expert w
 
 - The AVOT Expert Services Agreement is attached to the agreement as it is. Its text is not edited.
 - Fill in sections 1–3. Section 5 lists the values most often agreed, with their defaults. Write a new value only if you deviate from the default.
+- Enter every annex that is part of the agreement in the Annexes table in section 7. The Expert Services Agreement is already there. Delete empty rows or mark them with a dash.
 - If the parties make several assignments, use the AVOT Contract Card and its Assignment Card instead of this agreement.
 
 The agreement is referred to as **AVOT Assignment Agreement, version 1.0 (3 December 2026)**. This English version corresponds to the Finnish AVOT Toimeksiantosopimus 1.0. These usage notes are not part of the contract.
@@ -103,6 +104,18 @@ Other deviations from the Expert Services Agreement are entered below. If there 
 ## 7 Signatures
 
 The agreement has been signed electronically or in two identical copies, one for each party.
+
+### Annexes
+
+The following annexes are part of the agreement.
+
+| Annex | Document and version |
+| --- | --- |
+| 1 | AVOT Expert Services Agreement, version 1.0 |
+| 2 | |
+| 3 | |
+
+### Signatures
 
 | | Customer | Supplier |
 | --- | --- | --- |

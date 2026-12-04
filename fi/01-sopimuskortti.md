@@ -13,8 +13,10 @@ Sopimuskortti on ainoa asiakirja, jonka osapuolet täyttävät ja allekirjoittav
 3. Osa 4 täytetään vain, jos Yleiset toimitusehdot on valittu osassa 2, ja osa 5 vain, jos Asiantuntijapalvelusopimus on valittu.
 4. Osa 6 täytetään, jos toimittaja käsittelee henkilötietoja tilaajan lukuun ja Henkilötietojen käsittelyn ehdot on valittu osassa 2. Käsittelyn kuvaus on silloin pakollinen.
 5. Muut poikkeamat ehdoista kirjataan osaan 7 yksilöimällä ehtokohta.
-6. Jokaisesta asiantuntijatyön toimeksiannosta täytetään oma Toimeksiantokortti.
-7. Poista tyhjäksi jäävät osat ja rivit tai merkitse niihin viiva.
+6. Jos asiantuntijatyön toimeksiannosta sovitaan samalla, täytä osa 8. Osapuolet hyväksyvät sen allekirjoittamalla kortin.
+7. Kirjaa osan 9 Liitteet-taulukkoon kaikki sopimukseen kuuluvat liitteet, myös osassa 2 valitut ehdot.
+8. Kortin lopussa oleva Toimeksiantokortti on erillinen lomake myöhempiä toimeksiantoja varten. Poista se Sopimuskortista ennen allekirjoittamista ja käytä sitä omana asiakirjanaan, kun osapuolet sopivat uudesta toimeksiannosta.
+9. Poista tyhjäksi jäävät osat ja rivit tai merkitse niihin viiva.
 
 Kortti kuuluu AVOT-sopimuspohjiin (avoimet tietotekniikan sopimuspohjat). Tämä käyttöohje ei ole sopimuksen osa.
 
@@ -67,7 +69,6 @@ Kortti kuuluu AVOT-sopimuspohjiin (avoimet tietotekniikan sopimuspohjat). Tämä
 | Sopimuksen alkamispäivä | |
 | Voimassaolo (toistaiseksi tai määräaika päättymispäivineen) | |
 | Henkilötietojen käsittely tilaajan lukuun (kyllä / ei; jos kyllä, valitse osassa 2 Henkilötietojen käsittelyn ehdot ja täytä osa 6) | |
-| Muut liitteet | |
 
 ## 4 Yleisten toimitusehtojen arvot
 
@@ -192,9 +193,39 @@ Tähän kirjataan kaikki muut poikkeamat valituista ehdoista. Jos poikkeamia ei 
 | | |
 | | |
 
-## 8 Allekirjoitukset
+## 8 Toimeksianto
 
-Allekirjoittamalla tämän Sopimuskortin osapuolet hyväksyvät osassa 2 valitut ehdot tässä kortissa sovituin arvoin ja poikkeamin. Sopimuskortti on allekirjoitettu sähköisesti tai kahtena samasanaisena kappaleena, yksi kummallekin osapuolelle.
+Täytetään, jos AVOT Asiantuntijapalvelusopimus on valittu osassa 2 ja toimeksiannosta sovitaan samalla, kun Sopimuskortti allekirjoitetaan. Tämä osa on Asiantuntijapalvelusopimuksessa tarkoitettu Toimeksiantokortti tälle toimeksiannolle, ja osapuolet hyväksyvät sen allekirjoittamalla Sopimuskortin. Jokaisesta myöhemmästä toimeksiannosta täytetään erillinen Toimeksiantokortti.
+
+| Kohta | Sisältö |
+| --- | --- |
+| Tehtävän kuvaus ja tavoitteet | |
+| Määritelty tulos, jos sellaisesta on sovittu | |
+| Asiantuntija(t) ja rooli | |
+| Aloituspäivä ja arvioitu kesto | |
+| Arvioitu työmäärä | |
+| Tuntihinta tai kiinteä hinta (alv 0 %) | |
+| Työskentelypaikka | |
+| Tulosten oikeudet tässä toimeksiannossa (A tai B), jos poikkeaa osan 5 valinnasta | |
+| Muut poikkeamat vain tämän toimeksiannon osalta (yksilöi kohta) | |
+| Yhteyshenkilöt | |
+
+## 9 Allekirjoitukset
+
+Allekirjoittamalla tämän Sopimuskortin osapuolet hyväksyvät osassa 2 valitut ehdot tässä kortissa sovituin arvoin ja poikkeamin sekä osaan 8 kirjatun toimeksiannon, jos sellainen on kirjattu. Sopimuskortti on allekirjoitettu sähköisesti tai kahtena samasanaisena kappaleena, yksi kummallekin osapuolelle.
+
+### Liitteet
+
+Sopimukseen kuuluvat seuraavat liitteet. Osassa 2 valitut ehdot merkitään liitteiksi versioineen.
+
+| Liite | Asiakirja ja versio |
+| --- | --- |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
+
+### Allekirjoitukset
 
 | | Tilaaja | Toimittaja |
 | --- | --- | --- |
@@ -204,7 +235,7 @@ Allekirjoittamalla tämän Sopimuskortin osapuolet hyväksyvät osassa 2 valitut
 
 ## Toimeksiantokortti
 
-Jokaisesta asiantuntijatyön toimeksiannosta täytetään oma kortti. Toimeksiantoon sovelletaan Sopimuskorttia ja AVOT Asiantuntijapalvelusopimusta.
+Jokaisesta myöhemmästä asiantuntijatyön toimeksiannosta täytetään oma kortti. Toimeksiantoon sovelletaan Sopimuskorttia ja AVOT Asiantuntijapalvelusopimusta. Osapuolet hyväksyvät toimeksiannon allekirjoittamalla tämän kortin.
 
 | Kohta | Sisältö |
 | --- | --- |
@@ -221,7 +252,10 @@ Jokaisesta asiantuntijatyön toimeksiannosta täytetään oma kortti. Toimeksian
 | Muut poikkeamat tämän toimeksiannon osalta (yksilöi kohta) | |
 | Yhteyshenkilöt | |
 
+### Allekirjoitukset
+
 | | Tilaaja | Toimittaja |
 | --- | --- | --- |
-| Hyväksytty (päiväys) | | |
-| Hyväksyjän nimi ja asema | | |
+| Paikka ja aika | | |
+| Allekirjoitus | | |
+| Nimenselvennys ja asema | | |

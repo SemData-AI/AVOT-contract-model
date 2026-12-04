@@ -1,0 +1,434 @@
+# AVOT fill model / täyttömalli
+#
+# Machine-readable description of every value that is filled in when an AVOT
+# contract is made. The avot-contract skill reads this file and asks the user
+# for the values, one stage at a time. Nothing in the static terms
+# (02, 03, 04) is ever filled in or edited.
+#
+# Field keys:
+#   id        stable identifier, used in the answers file (<output folder>/answers.yaml)
+#   label     exact row label in the template, per language (used to find the row)
+#   ask       the question to put to the user, per language
+#   default   value that applies if the user gives none (card row is then left empty)
+#   options   allowed values, when the field is a choice
+#   required  true = must have a value before the contract is written
+#   when      condition under which the field is asked at all
+
+version: "1.0"
+
+templates:
+  fi:
+    contract_card: fi/01-sopimuskortti.md
+    general_terms: fi/02-yleiset-toimitusehdot.md
+    expert_services: fi/03-asiantuntijapalvelusopimus.md
+    data_processing: fi/04-henkilotietojen-kasittelyn-ehdot.md
+    assignment_agreement: fi/05-toimeksiantosopimus.md
+    removable_start: "Poistettava osio alkaa."
+    removable_end: "Poistettava osio päättyy."
+    usage_heading_prefix: "## Käyttöohje"
+    agreed_column: "Sovittu arvo"
+    no_deviations: "Ei poikkeamia"
+    yes: "kyllä"
+    no: "ei"
+  en:
+    contract_card: en/01-contract-card.md
+    general_terms: en/02-general-delivery-terms.md
+    expert_services: en/03-expert-services-agreement.md
+    data_processing: en/04-data-processing-terms.md
+    assignment_agreement: en/05-assignment-agreement.md
+    removable_start: "Removable section begins."
+    removable_end: "Removable section ends."
+    usage_heading_prefix: "## Usage notes"
+    agreed_column: "Agreed value"
+    no_deviations: "No deviations"
+    yes: "yes"
+    no: "no"
+
+# ---------------------------------------------------------------------------
+# Stage 0 – routing questions. Always asked first, in this order.
+# ---------------------------------------------------------------------------
+routing:
+  - id: language
+    ask:
+      fi: "Tehdäänkö sopimus suomeksi vai englanniksi?"
+      en: "Is the contract made in Finnish or in English?"
+    options: [fi, en]
+    required: true
+    note: "Kortti ja liitettävät ehdot ovat aina samaa kieltä. Englanninkielisessä versiossa englanninkielinen teksti ratkaisee."
+
+  - id: contract_type
+    ask:
+      fi: "Kumpi sopimustyyppi: (card) Sopimuskortti – toimitukset, jatkuvat palvelut tai useita toimeksiantoja – vai (assignment) Toimeksiantosopimus – yksi yksittäinen asiantuntijatyön toimeksianto?"
+      en: "Which contract type: (card) Contract Card – deliveries, continuous services or several assignments – or (assignment) Assignment Agreement – one single expert work assignment?"
+    options: [card, assignment]
+    required: true
+
+  - id: use_general_terms
+    ask:
+      fi: "Sovelletaanko AVOT Yleisiä toimitusehtoja (ohjelmistojen, laitteiden ja palvelujen toimitukset)?"
+      en: "Do the AVOT General Delivery Terms apply (deliveries of software, equipment and services)?"
+    options: [yes, no]
+    required: true
+
+  - id: use_expert_services
+    when: "contract_type == card"
+    ask:
+      fi: "Sovelletaanko AVOT Asiantuntijapalvelusopimusta (tuntityönä tehtävä konsultointi ja asiantuntijatyö)?"
+      en: "Does the AVOT Expert Services Agreement apply (consulting and expert work charged by the hour)?"
+    options: [yes, no]
+    required: true
+    note: "Toimeksiantosopimuksessa Asiantuntijapalvelusopimus on aina mukana. Kortissa vähintään toinen kahdesta ehdosta on valittava."
+
+  - id: use_data_processing
+    ask:
+      fi: "Käsitteleekö toimittaja henkilötietoja tilaajan lukuun? Jos kyllä, mukaan otetaan AVOT Henkilötietojen käsittelyn ehdot."
+      en: "Does the supplier process personal data on the customer's behalf? If yes, the AVOT Data Processing Terms are included."
+    options: [yes, no]
+    required: true
+
+# ---------------------------------------------------------------------------
+# Stage 1 – parties (card section 1 / assignment agreement section 1)
+# Asked once for the customer and once for the supplier.
+# ---------------------------------------------------------------------------
+parties:
+  roles:
+    - id: customer
+      label: { fi: "Tilaaja", en: "Customer" }
+    - id: supplier
+      label: { fi: "Toimittaja", en: "Supplier" }
+  fields:
+    - id: name
+      label: { fi: "Nimi", en: "Name" }
+      ask: { fi: "Yrityksen virallinen nimi?", en: "Registered name of the company?" }
+      required: true
+    - id: business_id
+      label: { fi: "Y-tunnus", en: "Business ID" }
+      ask: { fi: "Y-tunnus?", en: "Business ID?" }
+      required: true
+    - id: address
+      label: { fi: "Osoite", en: "Address" }
+      ask: { fi: "Osoite?", en: "Address?" }
+      required: true
+    - id: contact_person
+      label: { fi: "Yhteyshenkilö", en: "Contact person" }
+      ask: { fi: "Yhteyshenkilö?", en: "Contact person?" }
+      required: true
+    - id: notice_email
+      label: { fi: "Ilmoitusten sähköpostiosoite", en: "Email address for notices" }
+      ask: { fi: "Sähköpostiosoite, johon sopimusta koskevat ilmoitukset lähetetään?", en: "Email address for notices under the contract?" }
+      required: true
+    - id: change_approver
+      when: "contract_type == card"
+      label:
+        fi: "Henkilö, jolla on oikeus hyväksyä sopimusmuutokset"
+        en: "Person authorised to approve changes to the contract"
+      ask:
+        fi: "Kenellä on oikeus hyväksyä sopimusmuutokset?"
+        en: "Who is authorised to approve changes to the contract?"
+      required: true
+
+    - id: signatory
+      label: { fi: "Nimenselvennys ja asema", en: "Name and position" }
+      ask:
+        fi: "Kuka allekirjoittaa sopimuksen yhtiön puolesta (nimi ja asema)?"
+        en: "Who signs the contract for the company (name and position)?"
+      note: "Kirjataan allekirjoitusosion nimenselvennysriville. Jos käyttäjä ei nimeä allekirjoittajaa, rivi jää tyhjäksi. Allekirjoitusta, paikkaa ja aikaa ei täytetä koskaan."
+
+# ---------------------------------------------------------------------------
+# Stage 2a – subject and basic details (card section 3). contract_type == card
+# ---------------------------------------------------------------------------
+card_basics:
+  - id: subject
+    label:
+      fi: "Sopimuksen kohde (toimitus, palvelu tai asiantuntijatyö lyhyesti)"
+      en: "Subject of the contract (delivery, service or expert work in brief)"
+    ask: { fi: "Mikä on sopimuksen kohde lyhyesti?", en: "What is the subject of the contract, in brief?" }
+    required: true
+  - id: description_annex
+    label:
+      fi: "Tarkempi kuvaus (liitteen nimi tai numero)"
+      en: "Detailed description (name or number of the annex)"
+    ask: { fi: "Onko tarkempi kuvaus liitteenä? Liitteen nimi tai numero.", en: "Is there a detailed description as an annex? Its name or number." }
+    default: "–"
+  - id: schedule
+    label: { fi: "Aikataulu tai toimituspäivä", en: "Schedule or delivery date" }
+    ask: { fi: "Aikataulu tai toimituspäivä?", en: "Schedule or delivery date?" }
+    required: true
+  - id: price
+    label:
+      fi: "Hinta ja hinnoitteluperuste (kiinteä hinta, tuntihinta, toistuvaismaksu; alv 0 %)"
+      en: "Price and pricing basis (fixed price, hourly rate, recurring charge; excluding VAT)"
+    ask: { fi: "Hinta ja hinnoitteluperuste (alv 0 %)?", en: "Price and pricing basis (excluding VAT)?" }
+    required: true
+  - id: invoicing_rhythm
+    label: { fi: "Laskutusrytmi tai maksuerät", en: "Invoicing rhythm or payment instalments" }
+    ask: { fi: "Laskutusrytmi tai maksuerät?", en: "Invoicing rhythm or payment instalments?" }
+    required: true
+  - id: start_date
+    label: { fi: "Sopimuksen alkamispäivä", en: "Start date of the contract" }
+    ask: { fi: "Sopimuksen alkamispäivä?", en: "Start date of the contract?" }
+    required: true
+  - id: term
+    label:
+      fi: "Voimassaolo (toistaiseksi tai määräaika päättymispäivineen)"
+      en: "Term (until further notice, or a fixed term with its end date)"
+    ask: { fi: "Onko sopimus voimassa toistaiseksi vai määräajan (päättymispäivä)?", en: "Is the contract in force until further notice or for a fixed term (end date)?" }
+    required: true
+  - id: personal_data
+    label:
+      fi: "Henkilötietojen käsittely tilaajan lukuun (kyllä / ei; jos kyllä, valitse osassa 2 Henkilötietojen käsittelyn ehdot ja täytä osa 6)"
+      en: "Processing of personal data on the customer's behalf (yes / no; if yes, choose the Data Processing Terms in section 2 and fill in section 6)"
+    derived_from: use_data_processing
+
+# ---------------------------------------------------------------------------
+# Stage 2b – assignment and price. The same fields are used in three places:
+#   - the Assignment Agreement, sections 2–3 (contract_type == assignment);
+#   - section 8 of the Contract Card, "Toimeksianto" / "Assignment"
+#     (contract_type == card, use_expert_services == yes and an
+#     assignment is agreed now);
+#   - a separate Assignment Card for a later assignment (file assignment-<n>.md).
+# ---------------------------------------------------------------------------
+assignment:
+  - id: task
+    label: { fi: "Tehtävän kuvaus ja tavoitteet", en: "Description of the task and objectives" }
+    ask: { fi: "Kuvaa tehtävä ja sen tavoitteet.", en: "Describe the task and its objectives." }
+    required: true
+  - id: defined_result
+    label: { fi: "Määritelty tulos, jos sellaisesta on sovittu", en: "Defined result, if one has been agreed" }
+    ask: { fi: "Onko sovittu määritellystä tuloksesta? Jos on, mikä?", en: "Has a defined result been agreed? If so, what?" }
+    default: "–"
+  - id: experts
+    label: { fi: "Asiantuntija(t) ja rooli", en: "Expert(s) and role" }
+    ask: { fi: "Ketkä asiantuntijat tekevät työn ja missä roolissa?", en: "Which experts do the work, and in what role?" }
+    required: true
+  - id: start
+    label_card: { fi: "Aloituspäivä ja arvioitu kesto", en: "Start date and estimated duration" }
+    label_agreement: { fi: "Aloituspäivä", en: "Start date" }
+    ask: { fi: "Aloituspäivä?", en: "Start date?" }
+    required: true
+  - id: duration
+    label_agreement: { fi: "Arvioitu kesto tai päättymispäivä", en: "Estimated duration or end date" }
+    ask: { fi: "Arvioitu kesto tai päättymispäivä?", en: "Estimated duration or end date?" }
+    required: true
+  - id: workload
+    label: { fi: "Arvioitu työmäärä", en: "Estimated amount of work" }
+    ask: { fi: "Arvioitu työmäärä (tunteina tai päivinä)?", en: "Estimated amount of work (hours or days)?" }
+    default: "–"
+  - id: rate
+    label:
+      fi: "Tuntihinta tai kiinteä hinta (alv 0 %)"
+      en: "Hourly rate or fixed price (excluding VAT)"
+    ask: { fi: "Tuntihinta tai kiinteä hinta (alv 0 %)?", en: "Hourly rate or fixed price (excluding VAT)?" }
+    required: true
+  - id: place_of_work
+    label_card: { fi: "Työskentelypaikka", en: "Place of work" }
+    label_agreement: { fi: "Työskentelypaikka (oletus: etätyö)", en: "Place of work (default: remote work)" }
+    ask: { fi: "Työskentelypaikka? (oletus: etätyö)", en: "Place of work? (default: remote work)" }
+    default: { fi: "etätyö", en: "remote work" }
+  - id: costs
+    when: "contract_type == assignment"
+    label: { fi: "Matka- ja muut kulut, joista on sovittu", en: "Travel and other costs that have been agreed" }
+    ask: { fi: "Onko sovittu matka- tai muista kuluista?", en: "Have travel or other costs been agreed?" }
+    default: "–"
+  - id: invoicing_address
+    when: "contract_type == assignment"
+    label: { fi: "Laskutusosoite tai verkkolaskuosoite", en: "Invoicing address or e-invoicing address" }
+    ask: { fi: "Laskutusosoite tai verkkolaskuosoite?", en: "Invoicing address or e-invoicing address?" }
+    required: true
+  - id: assignment_number
+    when: "separate Assignment Card for a later assignment (not section 8 of the card)"
+    label: { fi: "Toimeksiannon numero ja päiväys", en: "Assignment number and date" }
+    ask: { fi: "Toimeksiannon numero ja päiväys?", en: "Assignment number and date?" }
+    default: "1"
+  - id: assignment_contacts
+    when: "contract_type == card"
+    label: { fi: "Yhteyshenkilöt", en: "Contact persons" }
+    ask: { fi: "Toimeksiannon yhteyshenkilöt?", en: "Contact persons for the assignment?" }
+    default_from: parties.contact_person
+
+# ---------------------------------------------------------------------------
+# Stage 3 – values with defaults.
+#
+# How to ask: do NOT ask every row one by one. First show the "key" rows with
+# their defaults in one table and ask which of them the user wants to change.
+# Then ask once whether the user wants to go through the remaining rows; if
+# not, they keep their defaults. A row that keeps its default is left EMPTY in
+# the card (an empty row = the default applies).
+# ---------------------------------------------------------------------------
+values:
+  general_terms:            # asked when use_general_terms == yes and contract_type == card
+    key: [Y4, Y11, Y12, Y16, Y20, Y21, Y25]
+    rows:
+      - { ref: Y1,  clause: "2.8",  default: { fi: "12 kuukautta", en: "12 months" },  item: { fi: "Tilaajavastuuselvitysten toimitusväli", en: "Interval for contractor's liability reports" } }
+      - { ref: Y2,  clause: "2.9",  default: { fi: "kerran kuukaudessa", en: "once a month" }, item: { fi: "Seurantapalaverien väli", en: "Interval for follow-up meetings" } }
+      - { ref: Y3,  clause: "3.3",  default: { fi: "14 päivää", en: "14 days" }, item: { fi: "Toimituksen tarkastusaika", en: "Inspection period for the delivery" } }
+      - { ref: Y4,  clause: "4.4",  default: { fi: "14 päivää netto", en: "14 days net" }, item: { fi: "Maksuaika", en: "Payment term" } }
+      - { ref: Y5,  clause: "4.7",  default: { fi: "90 päivää", en: "90 days" }, item: { fi: "Hinnanmuutoksen ilmoitusaika", en: "Notice of a price change" } }
+      - { ref: Y6,  clause: "4.7",  default: { fi: "5 %", en: "5 %" }, item: { fi: "Hinnankorotuksen enimmäismäärä kerrallaan", en: "Maximum price increase at a time" } }
+      - { ref: Y7,  clause: "4.7",  default: { fi: "30 päivää ennen voimaantuloa", en: "30 days before the change takes effect" }, item: { fi: "Tilaajan irtisanomisilmoitus hinnanmuutoksen vuoksi", en: "Customer's termination notice because of a price change" } }
+      - { ref: Y8,  clause: "4.8",  default: { fi: "30 päivää maksukehotuksesta", en: "30 days from the payment reminder" }, item: { fi: "Maksuviivästys, jonka jälkeen toimitus voidaan keskeyttää", en: "Payment delay after which the delivery may be suspended" } }
+      - { ref: Y9,  clause: "5.2",  default: { fi: "0,5 %", en: "0.5 %" }, item: { fi: "Viivästyssakko alkavalta viikolta", en: "Delay penalty per started week" } }
+      - { ref: Y10, clause: "5.2",  default: { fi: "7,5 %", en: "7.5 %" }, item: { fi: "Viivästyssakon enimmäismäärä", en: "Maximum delay penalty" } }
+      - { ref: Y11, clause: "5.5",  default: { fi: "6 kuukautta", en: "6 months" }, item: { fi: "Kertatoimituksen takuuaika", en: "Warranty period of a one-off delivery" } }
+      - { ref: Y12, clause: "6.2",  default: { fi: "A", en: "A" }, options: [A, B], item: { fi: "Tulosten oikeudet: A (siirtyvät tilaajalle) tai B (toimittajalla, tilaajalla käyttöoikeus)", en: "Rights in the results: A (pass to the customer) or B (remain with the supplier, customer has a right of use)" } }
+      - { ref: Y13, clause: "6.7",  default: { fi: "Suomi", en: "Finland" }, item: { fi: "Toimitusmaa", en: "Country of delivery" } }
+      - { ref: Y14, clause: "6.9",  default: { fi: "5 vuotta", en: "5 years" }, item: { fi: "Poistoaika hinnanpalautuksessa loukkaustilanteessa", en: "Depreciation period for a refund in an infringement case" } }
+      - { ref: Y15, clause: "7.5",  default: { fi: "5 vuotta", en: "5 years" }, item: { fi: "Salassapitovelvoitteen kesto sopimuksen päätyttyä", en: "Duration of confidentiality after the contract ends" } }
+      - { ref: Y16, clause: "8.2",  default: { fi: "40 % kokonaishinnasta", en: "40 % of the total price" }, item: { fi: "Vastuun enimmäismäärä, kertatoimitus", en: "Maximum liability, one-off delivery" } }
+      - { ref: Y17, clause: "8.2",  default: { fi: "6 kuukauden palvelumaksut", en: "6 months' service charges" }, item: { fi: "Vastuun enimmäismäärä, jatkuva palvelu", en: "Maximum liability, continuous service" } }
+      - { ref: Y18, clause: "8.5",  default: { fi: "6 kuukautta", en: "6 months" }, item: { fi: "Vahingonkorvausvaatimuksen esittämisaika", en: "Time limit for claiming damages" } }
+      - { ref: Y19, clause: "8.8",  default: { fi: "3 kuukautta", en: "3 months" }, item: { fi: "Ylivoimaisen esteen kesto, jonka jälkeen sopimus voidaan purkaa", en: "Length of force majeure after which the contract may be terminated" } }
+      - { ref: Y20, clause: "9.2",  default: { fi: "3 kuukautta", en: "3 months" }, item: { fi: "Irtisanomisaika, tilaaja", en: "Notice period, customer" } }
+      - { ref: Y21, clause: "9.2",  default: { fi: "6 kuukautta", en: "6 months" }, item: { fi: "Irtisanomisaika, toimittaja", en: "Notice period, supplier" } }
+      - { ref: Y22, clause: "9.3",  default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Rikkomuksen korjausaika ennen purkua", en: "Time to remedy a breach before termination for cause" } }
+      - { ref: Y23, clause: "9.6",  default: { fi: "3 kuukautta", en: "3 months" }, item: { fi: "Siirtoavun enimmäiskesto sopimuksen päättyessä", en: "Maximum length of transfer assistance when the contract ends" } }
+      - { ref: Y24, clause: "9.11", default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Neuvotteluaika ennen riidan viemistä ratkaistavaksi", en: "Negotiation period before a dispute is taken for resolution" } }
+      - { ref: Y25, clause: "9.12", default: { fi: "käräjäoikeus", en: "district court" }, options: { fi: ["käräjäoikeus", "nopeutettu välimiesmenettely"], en: ["district court", "expedited arbitration"] }, item: { fi: "Riidanratkaisu: käräjäoikeus tai nopeutettu välimiesmenettely", en: "Dispute resolution: district court or expedited arbitration" } }
+      - { ref: Y26, clause: "9.12", default: { fi: "Helsinki", en: "Helsinki" }, item: { fi: "Välimiesmenettelyn paikka", en: "Seat of arbitration" } }
+      - { ref: Y27, clause: "11.2", default: { fi: "enintään 2 kuukautta", en: "no more than 2 months" }, item: { fi: "Palvelun vaihtamisen ilmoitusaika", en: "Notice period for switching a service" }, caution: "EU:n datasäädöksen enimmäisaika; älä pidennä." }
+      - { ref: Y28, clause: "11.3", default: { fi: "enintään 30 päivää", en: "no more than 30 days" }, item: { fi: "Siirtymäaika", en: "Transitional period" }, caution: "EU:n datasäädöksen enimmäisaika; älä pidennä." }
+      - { ref: Y29, clause: "11.3", default: { fi: "14 työpäivää vaihtoilmoituksesta", en: "14 working days from the switching notice" }, item: { fi: "Ilmoitus pidemmästä siirtymäajasta", en: "Notice of a longer transitional period" }, caution: "EU:n datasäädöksen määräaika; älä pidennä." }
+      - { ref: Y30, clause: "11.3", default: { fi: "7 kuukautta", en: "7 months" }, item: { fi: "Pidennetyn siirtymäajan enimmäiskesto", en: "Maximum length of an extended transitional period" }, caution: "EU:n datasäädöksen enimmäisaika; älä pidennä." }
+      - { ref: Y31, clause: "11.7", default: { fi: "vähintään 30 päivää", en: "at least 30 days" }, item: { fi: "Datan noutoaika siirtymäajan jälkeen", en: "Data retrieval period after the transitional period" }, caution: "EU:n datasäädöksen vähimmäisaika; älä lyhennä." }
+      - { ref: Y32, clause: "4.7",  default: { fi: "12 kuukautta", en: "12 months" }, item: { fi: "Aika sopimuksen alusta, jonka aikana hintoja ei muuteta", en: "Period from the start of the contract during which prices are not changed" } }
+      - { ref: Y33, clause: "9.17", default: { fi: "yksi kalenterivuodessa", en: "one in a calendar year" }, item: { fi: "Tilaajan tarkastusten enimmäismäärä", en: "Maximum number of customer audits" } }
+      - { ref: Y34, clause: "9.17", default: { fi: "14 päivää", en: "14 days" }, item: { fi: "Tarkastuksen ennakkoilmoitus", en: "Advance notice of an audit" } }
+
+  expert_services:          # asked when use_expert_services == yes (card) or contract_type == assignment
+    key: [A10, A15, A19, A20, A23, A26]
+    assignment_agreement_rows: [A10, A28, A15, A19, A20, A23, A26]   # rows that have their own line in the assignment agreement, section 5; any other changed A-row goes to its deviations table
+    rows:
+      - { ref: A1,  clause: "2.5",  default: { fi: "7,5 tuntia", en: "7.5 hours" }, item: { fi: "Päivittäinen työaika", en: "Daily working time" } }
+      - { ref: A2,  clause: "2.6",  default: { fi: "12 kuukautta", en: "12 months" }, item: { fi: "Tilaajavastuuselvitysten toimitusväli", en: "Interval for contractor's liability reports" } }
+      - { ref: A3,  clause: "2.7",  default: { fi: "kerran kuukaudessa", en: "once a month" }, item: { fi: "Seurantapalaverien väli", en: "Interval for follow-up meetings" } }
+      - { ref: A4,  clause: "3.3",  default: { fi: "14 päivää", en: "14 days" }, item: { fi: "Uuden asiantuntijan osoittamisaika", en: "Time for providing a new expert" } }
+      - { ref: A5,  clause: "3.5",  default: { fi: "5 työpäivää", en: "5 working days" }, item: { fi: "Aika, jonka kuluessa tilaaja voi kieltäytyä alihankkijasta", en: "Time within which the customer may refuse a subcontractor" } }
+      - { ref: A6,  clause: "4.2",  default: { fi: "0,5 tuntia", en: "0.5 hours" }, item: { fi: "Pienin veloitusyksikkö", en: "Smallest unit of charge" } }
+      - { ref: A7,  clause: "4.4",  default: { fi: "50 %", en: "50 %" }, item: { fi: "Korotus työajan ulkopuolisesta työstä arkisin", en: "Surcharge for work outside working hours on weekdays" } }
+      - { ref: A8,  clause: "4.4",  default: { fi: "100 %", en: "100 %" }, item: { fi: "Korotus viikonloppuisin ja pyhäpäivinä", en: "Surcharge at weekends and on public holidays" } }
+      - { ref: A9,  clause: "4.5",  default: { fi: "50 %", en: "50 %" }, item: { fi: "Matka-ajan veloitus tuntihinnasta", en: "Charge for travel time, share of the hourly rate" } }
+      - { ref: A10, clause: "4.6",  default: { fi: "14 päivää netto", en: "14 days net" }, item: { fi: "Maksuaika", en: "Payment term" } }
+      - { ref: A11, clause: "4.7",  default: { fi: "60 päivää", en: "60 days" }, item: { fi: "Hinnantarkistuksen ilmoitusaika", en: "Notice of a price review" } }
+      - { ref: A12, clause: "4.7",  default: { fi: "5 %", en: "5 %" }, item: { fi: "Hinnankorotuksen enimmäismäärä kerrallaan", en: "Maximum price increase at a time" } }
+      - { ref: A13, clause: "4.8",  default: { fi: "2 työpäivää", en: "2 working days" }, item: { fi: "Työpäivän maksuton peruutusaika", en: "Free cancellation period for a working day" } }
+      - { ref: A14, clause: "4.8",  default: { fi: "50 %", en: "50 %" }, item: { fi: "Veloitus myöhään perutusta ajasta", en: "Charge for time cancelled late" } }
+      - { ref: A15, clause: "5.2",  default: { fi: "A", en: "A" }, options: [A, B], item: { fi: "Tulosten oikeudet: A (siirtyvät tilaajalle) tai B (toimittajalla, tilaajalla käyttöoikeus)", en: "Rights in the results: A (pass to the customer) or B (remain with the supplier, customer has a right of use)" } }
+      - { ref: A16, clause: "6.3",  default: { fi: "5 vuotta", en: "5 years" }, item: { fi: "Salassapitovelvoitteen kesto sopimuksen päätyttyä", en: "Duration of confidentiality after the contract ends" } }
+      - { ref: A17, clause: "7.1",  default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Virheilmoituksen määräaika", en: "Time limit for a defect notice" } }
+      - { ref: A18, clause: "7.3",  default: { fi: "6 kuukauden laskutus", en: "6 months' invoicing" }, item: { fi: "Vastuun enimmäismäärän laskentajakso", en: "Calculation period for the maximum liability" } }
+      - { ref: A19, clause: "7.3",  default: { fi: "20 000 euroa", en: "20,000 euros" }, item: { fi: "Vastuun enimmäismäärän vähimmäistaso", en: "Minimum level of the maximum liability" } }
+      - { ref: A20, clause: "8.1",  default: { fi: "6 kuukautta", en: "6 months" }, item: { fi: "Houkuttelukiellon kesto sopimuksen päätyttyä", en: "Duration of the non-solicitation obligation after the contract ends" } }
+      - { ref: A21, clause: "8.3",  default: { fi: "3 kuukauden palkka tai laskutus", en: "3 months' salary or invoicing" }, item: { fi: "Sopimussakko houkuttelukiellon rikkomisesta", en: "Contractual penalty for breach of the non-solicitation obligation" } }
+      - { ref: A22, clause: "9.1",  default: { fi: "toistaiseksi", en: "until further notice" }, item: { fi: "Voimassaolo: toistaiseksi tai määräaika", en: "Term: until further notice or a fixed term" } }
+      - { ref: A23, clause: "9.2",  default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Irtisanomisaika", en: "Notice period" } }
+      - { ref: A24, clause: "9.3",  default: { fi: "14 päivää", en: "14 days" }, item: { fi: "Rikkomuksen korjausaika ennen purkua", en: "Time to remedy a breach before termination for cause" } }
+      - { ref: A25, clause: "10.3", default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Neuvotteluaika ennen riidan viemistä ratkaistavaksi", en: "Negotiation period before a dispute is taken for resolution" } }
+      - { ref: A26, clause: "10.3", default: { fi: "käräjäoikeus", en: "district court" }, options: { fi: ["käräjäoikeus", "nopeutettu välimiesmenettely"], en: ["district court", "expedited arbitration"] }, item: { fi: "Riidanratkaisu: käräjäoikeus tai nopeutettu välimiesmenettely", en: "Dispute resolution: district court or expedited arbitration" } }
+      - { ref: A27, clause: "4.7",  default: { fi: "12 kuukautta", en: "12 months" }, item: { fi: "Aika sopimuksen alusta, jonka aikana tuntihintoja ei muuteta", en: "Period from the start of the contract during which hourly rates are not changed" } }
+      - { ref: A28, clause: "4.6",  default: { fi: "kaksi kertaa kuukaudessa", en: "twice a month" }, item: { fi: "Laskutusjakso", en: "Invoicing period" } }
+      - { ref: A29, clause: "4.9",  default: { fi: "14 päivää maksukehotuksesta", en: "14 days from the payment reminder" }, item: { fi: "Maksuviivästys, jonka jälkeen työ voidaan keskeyttää", en: "Payment delay after which the work may be suspended" } }
+
+  data_processing:          # asked when use_data_processing == yes
+    key: [H2, H3]
+    rows:
+      - { ref: H1, clause: "4.2", default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Alikäsittelijän muutoksen ennakkoilmoitus", en: "Advance notice of a change of sub-processor" } }
+      - { ref: H2, clause: "5.1", default: { fi: "EU ja ETA", en: "EU and EEA" }, item: { fi: "Käsittelyn sijainti", en: "Location of the processing" } }
+      - { ref: H3, clause: "6.3", default: { fi: "48 tuntia", en: "48 hours" }, item: { fi: "Tietoturvaloukkauksen ilmoitusaika", en: "Time limit for notifying a personal data breach" } }
+      - { ref: H4, clause: "7.2", default: { fi: "yksi kalenterivuodessa", en: "one in a calendar year" }, item: { fi: "Tarkastusten enimmäismäärä", en: "Maximum number of audits" } }
+      - { ref: H5, clause: "7.3", default: { fi: "14 päivää", en: "14 days" }, item: { fi: "Tarkastuksen ennakkoilmoitus", en: "Advance notice of an audit" } }
+      - { ref: H6, clause: "8.1", default: { fi: "30 päivää", en: "30 days" }, item: { fi: "Tietojen palautus tai poisto käsittelyn päättyessä", en: "Return or erasure of data when the processing ends" } }
+
+# ---------------------------------------------------------------------------
+# Stage 4 – description of processing (card section 6). use_data_processing == yes
+# Every row marked required must be filled: without the description the data
+# processing terms do not meet GDPR Article 28.
+# ---------------------------------------------------------------------------
+processing_description:
+  - id: purpose
+    label: { fi: "Käsittelyn kohde ja tarkoitus", en: "Subject-matter and purpose of the processing" }
+    ask: { fi: "Mitä henkilötietoja käsitellään ja mihin tarkoitukseen?", en: "What is the subject-matter and purpose of the processing?" }
+    required: true
+  - id: nature
+    label: { fi: "Käsittelyn luonne (mitä tiedoille tehdään)", en: "Nature of the processing (what is done with the data)" }
+    ask: { fi: "Mitä tiedoille tehdään (esim. tallennus, ylläpito, analysointi)?", en: "What is done with the data (for example storage, maintenance, analysis)?" }
+    required: true
+  - id: duration
+    label: { fi: "Käsittelyn kesto", en: "Duration of the processing" }
+    ask: { fi: "Kuinka kauan käsittely kestää?", en: "How long does the processing last?" }
+    default: { fi: "sopimuksen voimassaoloaika", en: "the term of the contract" }
+  - id: data_types
+    label: { fi: "Henkilötietojen tyypit", en: "Types of personal data" }
+    ask: { fi: "Mitä henkilötietotyyppejä käsitellään (esim. nimi, yhteystiedot, käyttäjätunnus)?", en: "Which types of personal data are processed (for example name, contact details, user ID)?" }
+    required: true
+  - id: data_subjects
+    label: { fi: "Rekisteröityjen ryhmät", en: "Categories of data subjects" }
+    ask: { fi: "Keiden tietoja käsitellään (esim. tilaajan työntekijät, asiakkaat)?", en: "Whose data is processed (for example the customer's employees, customers)?" }
+    required: true
+  - id: special_categories
+    label:
+      fi: "Erityiset henkilötietoryhmät tai muut arkaluonteiset tiedot (kyllä / ei; jos kyllä, mitkä)"
+      en: "Special categories of personal data or other sensitive data (yes / no; if yes, which)"
+    ask: { fi: "Käsitelläänkö erityisiä henkilötietoryhmiä tai muita arkaluonteisia tietoja? Jos kyllä, mitä?", en: "Are special categories of personal data or other sensitive data processed? If yes, which?" }
+    required: true
+  - id: security_measures
+    label: { fi: "Tietoturvatoimet (kuvaus tai liitteen nimi)", en: "Security measures (description or name of the annex)" }
+    ask: { fi: "Kuvaa tietoturvatoimet tai anna liitteen nimi.", en: "Describe the security measures or name the annex." }
+    required: true
+  - id: transfers
+    label:
+      fi: "Siirrot EU:n ja ETA:n ulkopuolelle ja siirtoperuste, jos siirroista on sovittu"
+      en: "Transfers outside the EU and the EEA and the transfer mechanism, if transfers have been agreed"
+    ask: { fi: "Siirretäänkö tietoja EU:n ja ETA:n ulkopuolelle? Jos kyllä, minne ja millä siirtoperusteella?", en: "Is data transferred outside the EU and the EEA? If yes, where and under which transfer mechanism?" }
+    default: { fi: "Ei siirtoja", en: "No transfers" }
+  - id: dp_contacts
+    label:
+      fi: "Tietosuoja-asioiden yhteyshenkilöt (tilaaja ja toimittaja)"
+      en: "Contact persons for data protection matters (customer and supplier)"
+    ask: { fi: "Tietosuoja-asioiden yhteyshenkilöt (tilaaja ja toimittaja)?", en: "Contact persons for data protection matters (customer and supplier)?" }
+    default_from: parties.contact_person
+  - id: sub_processors
+    table: { fi: "Alikäsittelijät", en: "Sub-processors" }
+    columns:
+      fi: ["Nimi", "Sijaintimaa", "Tehtävä käsittelyssä"]
+      en: ["Name", "Country of location", "Task in the processing"]
+    ask: { fi: "Käytetäänkö alikäsittelijöitä (esim. pilvipalvelun tarjoaja)? Nimi, sijaintimaa ja tehtävä kustakin.", en: "Are sub-processors used (for example a cloud provider)? Name, country and task for each." }
+    default: { fi: "Ei alikäsittelijöitä", en: "No sub-processors" }
+
+# ---------------------------------------------------------------------------
+# Annexes – the table "Liitteet" / "Annexes" in the signature section (card
+# section 9, assignment agreement section 7). Every chosen set of terms is an
+# annex and is listed first, in the order 02, 03, 04, with its version. Then
+# come the other annexes the user names. Rows are numbered from 1; unused rows
+# are deleted.
+# ---------------------------------------------------------------------------
+annexes:
+  table: { fi: "Liitteet", en: "Annexes" }
+  columns:
+    fi: ["Liite", "Asiakirja ja versio"]
+    en: ["Annex", "Document and version"]
+  terms:
+    general_terms: { fi: "AVOT Yleiset toimitusehdot, versio 1.0", en: "AVOT General Delivery Terms, version 1.0" }
+    expert_services: { fi: "AVOT Asiantuntijapalvelusopimus, versio 1.0", en: "AVOT Expert Services Agreement, version 1.0" }
+    data_processing: { fi: "AVOT Henkilötietojen käsittelyn ehdot, versio 1.0", en: "AVOT Data Processing Terms, version 1.0" }
+  ask:
+    fi: "Onko sopimuksella muita liitteitä kuin valitut ehdot (esimerkiksi tarjous tai työn kuvaus)? Anna kunkin nimi."
+    en: "Does the contract have annexes other than the chosen terms (for example an offer or a description of the work)? Give the name of each."
+  default: "no other annexes"
+
+# ---------------------------------------------------------------------------
+# Stage 5 – other deviations (card section 7 / assignment agreement section 5)
+# ---------------------------------------------------------------------------
+deviations:
+  ask:
+    fi: "Poiketaanko ehdoista jossain muussa kuin edellä sovituissa arvoissa? Kerro ehdot ja kohta sekä mitä sovitaan."
+    en: "Do the parties deviate from the terms in anything other than the values agreed above? Give the terms and clause and what is agreed."
+  columns:
+    card: { fi: ["Ehdot ja kohta", "Sovittu poikkeama"], en: ["Terms and clause", "Agreed deviation"] }
+    assignment: { fi: ["Viite tai sopimuskohta", "Sovittu poikkeama"], en: ["Reference or clause", "Agreed deviation"] }
+  rule: "Jokainen poikkeama yksilöi ehdot ja kohdan numeron. Jos poikkeamia ei ole, taulukkoon kirjataan templates.<kieli>.no_deviations."
+
+# ---------------------------------------------------------------------------
+# Never filled by the AI: the signature and the place and date. The name row
+# is filled only with the signatory the user has named (parties.signatory).
+# ---------------------------------------------------------------------------
+never_fill: [signature, place_and_date]
